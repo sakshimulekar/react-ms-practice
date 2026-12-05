@@ -1,8 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 
-const LIMIT = 10;
-
-export default function InfiniteScrollList() {
+export const useUser = () => {
   const [items, setItems] = useState([]);
   const [skip, setSkip] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -10,6 +8,8 @@ export default function InfiniteScrollList() {
 
   const sentinelRef = useRef(null);
   const loadingRef = useRef(false);
+
+  const LIMIT = 10;
 
   // Fetch products
   useEffect(() => {
@@ -73,31 +73,5 @@ export default function InfiniteScrollList() {
     return () => observer.disconnect();
   }, [hasMore]);
 
-  return (
-    <div style={{ maxWidth: "600px", margin: "auto" }}>
-      <h2>Infinite Scroll Products</h2>
-
-      {items.map((item) => (
-        <div
-          key={item.id}
-          style={{
-            padding: "16px",
-            marginBottom: "12px",
-            border: "1px solid #ddd",
-            borderRadius: "8px",
-          }}
-        >
-          <p>{item.id}</p>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-        </div>
-      ))}
-
-      {hasMore && <div ref={sentinelRef} style={{ height: "20px" }} />}
-
-      {loading && <p>Loading more products...</p>}
-
-      {!hasMore && <p>You have reached the end!</p>}
-    </div>
-  );
-}
+  return { items, sentinelRef, loading, hasMore };
+};
