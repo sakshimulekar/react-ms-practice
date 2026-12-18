@@ -31,10 +31,9 @@ export const useCart = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
     } catch (error) {
-      console.error("Unable to save cart:", error);
+      console.error("Failed to save cart to localStorage:", error);
     }
   }, [cart]);
-
   // Add product
   const addToCart = (product) => {
     setCart((prevCart) => {

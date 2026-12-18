@@ -1,6 +1,7 @@
 import ProductCard from "./ProductCard";
 
 function ProductList({ products, onAddToCart }) {
+  console.log("product list");
   return (
     <section className="products">
       <h2>Available Products</h2>
